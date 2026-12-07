@@ -1,0 +1,50 @@
+{
+  "indexes": [
+    {
+      "name": "khojx_text_vector_index",
+      "collection": "items",
+      "type": "vectorSearch",
+      "definition": {
+        "fields": [
+          {
+            "type": "vector",
+            "path": "textEmbedding",
+            "numDimensions": 384,
+            "similarity": "cosine"
+          },
+          {
+            "type": "filter",
+            "path": "type"
+          },
+          {
+            "type": "filter",
+            "path": "isPublished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "khojx_image_vector_index",
+      "collection": "items",
+      "type": "vectorSearch",
+      "definition": {
+        "fields": [
+          {
+            "type": "vector",
+            "path": "imageEmbedding",
+            "numDimensions": 512,
+            "similarity": "cosine"
+          },
+          {
+            "type": "filter",
+            "path": "type"
+          },
+          {
+            "type": "filter",
+            "path": "isPublished"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f7f8fc;
+  --bg-surface: #ffffff;
+  --navy: #101b36;
+  --royal: #4169e1;
+  --text-primary: #172033;
+  --text-secondary: #78839a;
+  --border-color: #e7eaf1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f7f8fc;
+    color: #172033;
+  }
+
+  body {
+    background-color: #f7f8fc;
+    color: #172033;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(65, 105, 225, 0.16);
+    color: #101b36;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(to right, rgba(231, 234, 241, 0.65) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(231, 234, 241, 0.65) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
