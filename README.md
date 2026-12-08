@@ -2,6 +2,10 @@
 
 > Report it. Find it. Claim it with proof. Hand it over on the record.
 
+## Live Demo
+
+[Open Khojx on Render](https://khojx.onrender.com)
+
 Khojx is a campus lost-and-found platform for reporting items, discovering possible matches, verifying ownership, and tracking supervised handovers.
 
 ## Features
