@@ -3,18 +3,20 @@ import mongoose from "mongoose";
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
-  resolvedUri?: string;
 }
 
 declare global {
   var _khojxMongoose: MongooseCache | undefined;
-  var _khojxMemoryServer: { getUri: () => string } | undefined;
+  var _khojxMemoryServer:
+    | { getUri: () => string }
+    | undefined;
 }
 
-const cached: MongooseCache = global._khojxMongoose ?? {
-  conn: null,
-  promise: null,
-};
+const cached: MongooseCache =
+  global._khojxMongoose ?? {
+    conn: null,
+    promise: null,
+  };
 
 if (!global._khojxMongoose) {
   global._khojxMongoose = cached;
@@ -27,71 +29,128 @@ function isLocalMongoUri(uri: string): boolean {
   );
 }
 
+// Fix the specific missing-slash typo from the Render log.
+function normalizeMongoUri(uri: string): string {
+  return uri.replace(
+    /\.mongodb\.netkhojx(?=[/?]|$)/,
+    ".mongodb.net/khojx"
+  );
+}
+
 async function getFallbackMemoryUri(): Promise<string> {
   if (global._khojxMemoryServer) {
     return global._khojxMemoryServer.getUri();
   }
 
-  const { MongoMemoryServer } = await import("mongodb-memory-server");
+  const { MongoMemoryServer } = await import(
+    "mongodb-memory-server"
+  );
+
   const server = await MongoMemoryServer.create({
     instance: { dbName: "khojx" },
   });
 
   global._khojxMemoryServer = server;
+
   return server.getUri();
 }
 
 export async function connectDB(): Promise<typeof mongoose> {
-  if (cached.conn && mongoose.connection.readyState === 1) {
+  // Reuse an existing connection.
+  if (
+    cached.conn &&
+    mongoose.connection.readyState === 1
+  ) {
     return cached.conn;
   }
 
-  const configuredUri =
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/khojx";
+  // Require an environment variable in production.
+  const rawUri = process.env.MONGODB_URI;
 
+  if (!rawUri && process.env.NODE_ENV === "production") {
+    throw new Error(
+      "MONGODB_URI is missing in production environment."
+    );
+  }
+
+  const configuredUri = normalizeMongoUri(
+    rawUri || "mongodb://127.0.0.1:27017/khojx"
+  );
+
+  if (!configuredUri.startsWith("mongodb://") &&
+      !configuredUri.startsWith("mongodb+srv://")) {
+    throw new Error("Invalid MongoDB connection URI.");
+  }
+
+  if (rawUri && configuredUri !== rawUri) {
+    console.warn(
+      "MongoDB URI corrected: missing slash before /khojx."
+    );
+  }
+
+  // Reuse an ongoing connection attempt.
   if (!cached.promise) {
     cached.promise = (async () => {
-      if (cached.resolvedUri) {
-        return mongoose.connect(cached.resolvedUri, {
-          bufferCommands: false,
-          serverSelectionTimeoutMS: 5000,
-        });
-      }
-
       try {
-        const conn = await mongoose.connect(configuredUri, {
-          bufferCommands: false,
-          serverSelectionTimeoutMS: 1800,
-          connectTimeoutMS: 1800,
-        });
-        cached.resolvedUri = configuredUri;
+        console.log("Connecting to MongoDB...");
+
+        const conn = await mongoose.connect(
+          configuredUri,
+          {
+            bufferCommands: false,
+            serverSelectionTimeoutMS: 10000,
+            connectTimeoutMS: 10000,
+          }
+        );
+
+        console.log("MongoDB connected successfully.");
+
         return conn;
-      } catch (primaryErr) {
+      } catch (primaryError) {
+        console.error(
+          "MongoDB connection failed:",
+          primaryError
+        );
+
+        // Memory fallback is only for local development.
         if (
           process.env.NODE_ENV !== "production" &&
           isLocalMongoUri(configuredUri)
         ) {
+          console.warn(
+            "Trying MongoDB Memory Server for local development..."
+          );
+
           if (mongoose.connection.readyState !== 0) {
             await mongoose.disconnect().catch(() => {});
           }
-          const memUri = await getFallbackMemoryUri();
-          cached.resolvedUri = memUri;
-          return mongoose.connect(memUri, {
+
+          const memoryUri = await getFallbackMemoryUri();
+
+          const conn = await mongoose.connect(memoryUri, {
             bufferCommands: false,
-            serverSelectionTimeoutMS: 5000,
+            serverSelectionTimeoutMS: 10000,
           });
+
+          console.log(
+            "MongoDB Memory Server connected."
+          );
+
+          return conn;
         }
-        throw primaryErr;
+
+        throw primaryError;
       }
     })();
   }
 
   try {
     cached.conn = await cached.promise;
+    return cached.conn;
   } catch (error) {
     cached.promise = null;
+    cached.conn = null;
+
     throw error;
   }
-
-  return cached.conn;
 }
