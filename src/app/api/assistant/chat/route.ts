@@ -193,7 +193,10 @@ async function askGroqAssistant(params: {
   matchedItemsContext: string;
 }): Promise<{ reply: string; steps: string[]; actions: ActionLink[] } | null> {
   const apiKey = process.env.GROQ_API_KEY?.trim();
-  if (!apiKey) return null;
+  if (!apiKey) {
+    console.error("GROQ API KEY is missing");
+    return null;
+  }
 
   const systemPrompt = `You are Khojx AI Guide, a helpful, concise, English-only campus Lost & Found support assistant for Khojx ("Report it. Find it. Claim it with proof. Hand it over on the record.").
 Always respond strictly in clear English.
@@ -243,23 +246,34 @@ Keep steps between 2 and 5 concise items, and actions between 1 and 3 relevant r
     const timeout = setTimeout(() => controller.abort(), 12000);
 
     try {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model,
-          temperature: 0.3,
-          max_tokens: 1100,
-          response_format: { type: "json_object" },
-          messages,
-        }),
-        signal: controller.signal,
-      });
+      const res = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            max_tokens: 1100,
+            response_format: { type: "json_object" },
+            messages,
+          }),
+          signal: controller.signal,
+        }
+      );
 
       if (!res.ok) {
+        const errorText = await res.text();
+
+        console.error("GROQ API ERROR:", {
+          status: res.status,
+          model,
+          error: errorText,
+        });
+
         continue;
       }
 
@@ -302,7 +316,8 @@ Keep steps between 2 and 5 concise items, and actions between 1 and 3 relevant r
         steps: safeSteps,
         actions: safeActions,
       };
-    } catch {
+    } catch (error) {
+      console.error("GROQ FETCH ERROR:", error);
       continue;
     } finally {
       clearTimeout(timeout);
@@ -341,9 +356,9 @@ export async function POST(request: Request) {
     await connectDB();
     const user = await getCurrentUser();
 
-    // Gather live user context from MongoDB
     let userContext = "Guest visitor (not signed in).";
     let personalSteps: string[] | null = null;
+
     if (user) {
       const [myReports, myClaims, unreadCount] = await Promise.all([
         Item.countDocuments({ reportedBy: user._id }),
@@ -359,7 +374,9 @@ export async function POST(request: Request) {
           c.itemId && typeof c.itemId === "object"
             ? (c.itemId as unknown as { title?: string }).title || "Item"
             : "Item";
+
         const statusLabel = CLAIM_STATUS_LABELS[c.status] || c.status;
+
         return c.handoverCode
           ? `${title}: ${statusLabel} (Pickup Code: ${c.handoverCode})`
           : `${title}: ${statusLabel}`;
@@ -378,18 +395,20 @@ export async function POST(request: Request) {
       ];
     }
 
-    // Semantic embedding for item search + fallback topic matching
     let msgEmbedding: number[] | null = null;
+
     try {
       const embRes = await generateTextEmbedding(message);
       msgEmbedding = embRes.embedding;
-    } catch {
+    } catch (error) {
+      console.error("MESSAGE EMBEDDING ERROR:", error);
       msgEmbedding = null;
     }
 
     let matchedItems: Array<
       ReturnType<typeof serializePublicItem> & { semanticScore: number }
     > = [];
+
     if (shouldSearchItems(message) && msgEmbedding) {
       const candidates = await Item.find({ isPublished: true })
         .select("+textEmbedding")
@@ -400,7 +419,7 @@ export async function POST(request: Request) {
       matchedItems = candidates
         .map((item) => ({
           item,
-          score: cosineSimilarity(msgEmbedding, item.textEmbedding),
+          score: cosineSimilarity(msgEmbedding!, item.textEmbedding),
         }))
         .filter((r) => r.score >= 0.32)
         .sort((a, b) => b.score - a.score)
@@ -421,7 +440,6 @@ export async function POST(request: Request) {
             .join("\n")
         : "None matched for this query.";
 
-    // Primary: Call Groq LLM if GROQ_API_KEY is configured
     const groqResult = await askGroqAssistant({
       message,
       history,
@@ -439,7 +457,6 @@ export async function POST(request: Request) {
       });
     }
 
-    // Fallback: deterministic local Transformers.js intent & DB guide
     const asksPersonalStatus =
       /(my claim|my report|my status|unread|notification|handover code|active claim)/i.test(
         lower
@@ -482,15 +499,19 @@ export async function POST(request: Request) {
 
     for (const topic of GUIDE_TOPICS) {
       let score = 0;
+
       for (const kw of topic.keywords) {
         if (lower.includes(kw)) score += 0.35;
       }
+
       if (msgEmbedding && topicEmbeds.length > 0) {
         const found = topicEmbeds.find((t) => t.id === topic.id);
+
         if (found) {
           score += cosineSimilarity(msgEmbedding, found.embedding);
         }
       }
+
       if (score > bestScore) {
         bestScore = score;
         bestTopic = topic;
@@ -510,6 +531,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("POST /api/assistant/chat error:", error);
+
     return NextResponse.json(
       { error: "Assistant is temporarily unavailable. Please try again." },
       { status: 500 }
