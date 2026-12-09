@@ -29,7 +29,6 @@ function isLocalMongoUri(uri: string): boolean {
   );
 }
 
-// Fix the specific missing-slash typo from the Render log.
 function normalizeMongoUri(uri: string): string {
   return uri.replace(
     /\.mongodb\.netkhojx(?=[/?]|$)/,
@@ -51,12 +50,10 @@ async function getFallbackMemoryUri(): Promise<string> {
   });
 
   global._khojxMemoryServer = server;
-
   return server.getUri();
 }
 
 export async function connectDB(): Promise<typeof mongoose> {
-  // Reuse an existing connection.
   if (
     cached.conn &&
     mongoose.connection.readyState === 1
@@ -64,62 +61,45 @@ export async function connectDB(): Promise<typeof mongoose> {
     return cached.conn;
   }
 
-  // Require an environment variable in production.
   const rawUri = process.env.MONGODB_URI;
 
   if (!rawUri && process.env.NODE_ENV === "production") {
-    throw new Error(
-      "MONGODB_URI is missing in production environment."
-    );
+    throw new Error("MONGODB_URI is missing in production.");
   }
 
   const configuredUri = normalizeMongoUri(
     rawUri || "mongodb://127.0.0.1:27017/khojx"
   );
 
-  if (!configuredUri.startsWith("mongodb://") &&
-      !configuredUri.startsWith("mongodb+srv://")) {
+  if (
+    !configuredUri.startsWith("mongodb://") &&
+    !configuredUri.startsWith("mongodb+srv://")
+  ) {
     throw new Error("Invalid MongoDB connection URI.");
   }
 
-  if (rawUri && configuredUri !== rawUri) {
-    console.warn(
-      "MongoDB URI corrected: missing slash before /khojx."
-    );
-  }
-
-  // Reuse an ongoing connection attempt.
   if (!cached.promise) {
     cached.promise = (async () => {
       try {
-        console.log("Connecting to MongoDB...");
+        console.log("Connecting to MongoDB database: khojx");
 
-        const conn = await mongoose.connect(
-          configuredUri,
-          {
-            bufferCommands: false,
-            serverSelectionTimeoutMS: 10000,
-            connectTimeoutMS: 10000,
-          }
-        );
+        const conn = await mongoose.connect(configuredUri, {
+          dbName: "khojx",
+          bufferCommands: false,
+          serverSelectionTimeoutMS: 10000,
+          connectTimeoutMS: 10000,
+        });
 
-        console.log("MongoDB connected successfully.");
-
+        console.log("MongoDB connected successfully to khojx.");
         return conn;
-      } catch (primaryError) {
-        console.error(
-          "MongoDB connection failed:",
-          primaryError
-        );
+      } catch (error) {
+        console.error("MongoDB connection failed:", error);
 
-        // Memory fallback is only for local development.
         if (
           process.env.NODE_ENV !== "production" &&
           isLocalMongoUri(configuredUri)
         ) {
-          console.warn(
-            "Trying MongoDB Memory Server for local development..."
-          );
+          console.warn("Trying local MongoDB Memory Server...");
 
           if (mongoose.connection.readyState !== 0) {
             await mongoose.disconnect().catch(() => {});
@@ -128,18 +108,16 @@ export async function connectDB(): Promise<typeof mongoose> {
           const memoryUri = await getFallbackMemoryUri();
 
           const conn = await mongoose.connect(memoryUri, {
+            dbName: "khojx",
             bufferCommands: false,
             serverSelectionTimeoutMS: 10000,
           });
 
-          console.log(
-            "MongoDB Memory Server connected."
-          );
-
+          console.log("MongoDB Memory Server connected.");
           return conn;
         }
 
-        throw primaryError;
+        throw error;
       }
     })();
   }
@@ -150,7 +128,6 @@ export async function connectDB(): Promise<typeof mongoose> {
   } catch (error) {
     cached.promise = null;
     cached.conn = null;
-
     throw error;
   }
 }
