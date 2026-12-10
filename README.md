@@ -1,125 +1,257 @@
-# Khojx — Campus Lost & Found
+Khojx - Smart Campus Lost & Found System
 
-> Report it. Find it. Claim it with proof. Hand it over on the record.
+Report it. Find it. Claim it with proof. Track every handover.
 
-## Live Demo
+Khojx is an AI-powered Lost & Found platform built for campuses and institutions. It helps students and staff report lost or found items, discover intelligent matches, verify ownership securely, and maintain a transparent chain of custody until the item is returned.
 
-[Open Khojx on Render](https://khojx.onrender.com)
+🚀 Live Demo
 
-Khojx is a campus lost-and-found platform for reporting items, discovering possible matches, verifying ownership, and tracking supervised handovers.
+🔗 Website: https://khojx.onrender.com
 
-## Features
+🎯 Problem Statement
 
-- Create and browse lost and found reports
-- AI-powered text and image matching
-- Image-based item recognition and category suggestions
-- Private ownership challenge questions
-- Claim review and supervised handover workflows
-- Custody event history and notifications
+Traditional lost-and-found systems are often:
 
-## Tech Stack
+Manual and inefficient
+Difficult to search
+Easy to misuse with false ownership claims
+Lacking proper item handover tracking
 
-- **Framework:** Next.js 15, React 19, TypeScript
-- **Database:** MongoDB Atlas and Mongoose
-- **Machine learning:** Transformers.js, CLIP, Sentence Transformers
-- **Image processing:** Sharp
-- **Styling and animation:** Tailwind CSS, Framer Motion
-- **Authentication:** JWT and bcrypt
+Khojx solves these problems using AI-driven matching, secure claim verification, and custody tracking.
 
-## Prerequisites
+✨ Key Features
+📌 Lost & Found Reporting
+Create Lost Item reports
+Create Found Item reports
+Upload item photos
+Categorize items automatically
+🤖 AI-Powered Matching
+Semantic text similarity matching
+Image-based item matching
+Intelligent category prediction
+Automated match suggestions
+🔒 Secure Ownership Verification
+Private challenge questions
+Ownership proof workflow
+Staff review process
+Fraud-resistant claim verification
+📋 Claim Management
+Submit ownership claims
+Review pending requests
+Approve or reject claims
+Track claim status
+🔄 Chain of Custody Tracking
+Record handovers
+Track item movement history
+Maintain accountability
+Generate custody timelines
+🔔 Smart Notifications
+Match alerts
+Claim updates
+Verification requests
+Handover notifications
+👨‍💼 Administrative Dashboard
+User management
+Item moderation
+Claim oversight
+Platform analytics
+🛠 Tech Stack
+Frontend
+Next.js 15
+React 19
+TypeScript
+Tailwind CSS
+Framer Motion
+Backend
+Next.js API Routes
+Node.js
+MongoDB Atlas
+Mongoose
+Artificial Intelligence
+Transformers.js
+CLIP Embeddings
+Sentence Transformers
+Semantic Similarity Matching
+Security & Authentication
+JWT Authentication
+bcrypt Password Hashing
+Protected Routes
+Role-Based Access Control
+Image Processing
+Sharp
+🏗 Project Architecture
+Users
+   │
+   ▼
+Next.js Frontend
+   │
+   ▼
+API Routes
+   │
+   ├── Authentication
+   ├── Item Management
+   ├── Claims
+   ├── AI Matching
+   ├── Notifications
+   └── Analytics
+   │
+   ▼
+MongoDB Atlas
+   │
+   ▼
+Machine Learning Layer
+📂 Project Structure
+src
+├── app
+│   ├── admin
+│   ├── dashboard
+│   ├── items
+│   ├── login
+│   ├── register
+│   └── api
+│       ├── auth
+│       ├── items
+│       ├── claims
+│       ├── matches
+│       ├── notifications
+│       ├── ml
+│       └── admin
+│
+├── components
+│   ├── admin
+│   ├── chat
+│   ├── items
+│   ├── layout
+│   └── ui
+│
+├── lib
+│   ├── ml
+│   ├── auth
+│   ├── db
+│   └── utils
+│
+└── models
+    ├── User
+    ├── Item
+    ├── Claim
+    ├── CustodyEvent
+    └── Notification
+🧠 How Khojx Works
+Step 1: Report
 
-- Node.js 20 or later
-- npm
-- MongoDB Atlas for persistent database storage
+Users create a Lost or Found report with details and photos.
 
-## Getting Started
+Step 2: AI Analysis
 
-### 1. Clone the repository
+The platform analyzes:
 
-Replace the URL with your GitHub repository URL:
+Item description
+Item category
+Image features
+Similar existing reports
+Step 3: Match Discovery
 
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
-```
+Potential matches are automatically suggested.
 
-### 2. Create a MongoDB Atlas database
+Step 4: Ownership Verification
 
-1. Create a MongoDB Atlas cluster.
-2. Create a database user and allow your development IP address in Network Access.
-3. Copy the cluster connection string.
-4. Use a database name such as `khojx` in the connection string.
+Claimants answer ownership verification questions.
 
-### 3. Configure environment variables
+Step 5: Claim Review
 
-Copy the example environment file:
+Staff reviews evidence and approves valid claims.
 
-**Windows PowerShell**
+Step 6: Secure Handover
 
-```powershell
-Copy-Item .env.example .env.local
-```
+A custody record is created when the item is returned.
 
-**macOS / Linux**
-
-```bash
-cp .env.example .env.local
-```
-
-Update `.env.local` with your own values:
-
-```env
-MONGODB_URI=mongodb+srv://<database-user>:<encoded-password>@<cluster-url>/khojx?retryWrites=true&w=majority
-JWT_SECRET=<a-long-random-secret>
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-STAFF_INVITE_CODE=<a-private-staff-invite-code>
-GROQ_API_KEY=
-```
-
-`GROQ_API_KEY` is optional. Do not commit `.env.local` or share database credentials. If your MongoDB password contains special characters, URL-encode it before adding it to the connection string.
-
-For persistent data, configure `MONGODB_URI` to use MongoDB Atlas. The development fallback may use temporary in-memory storage, which is not suitable for keeping data between restarts.
-
-### 4. Install dependencies
-
-```bash
+⚙️ Installation
+Clone Repository
+git clone https://github.com/your-username/khojx.git
+cd khojx
+Install Dependencies
 npm install
-```
+Configure Environment Variables
 
-### 5. Start the development server
+Create:
 
-```bash
+.env.local
+
+Add:
+
+MONGODB_URI=your_mongodb_connection_string
+ 
+JWT_SECRET=your_super_secret_key
+ 
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+ 
+STAFF_INVITE_CODE=your_staff_access_code
+ 
+GROQ_API_KEY=your_groq_api_key
+▶️ Run Locally
+
+Development Server:
+
 npm run dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Production Build:
 
-### 6. Create accounts
+npm run build
+npm start
 
-Register a student account to report or claim items. To create a staff account, configure `STAFF_INVITE_CODE` in `.env.local` and use the Campus Staff registration option.
+Open:
 
-## MongoDB Atlas Vector Search (Optional)
+http://localhost:3000
+📊 Available Scripts
+npm run dev
 
-Khojx can use Atlas Vector Search for semantic and image matching. The required index definitions are in [`vector-search-indexes.json`](./vector-search-indexes.json).
+Start development server
 
-Create the indexes on the `items` collection in MongoDB Atlas. If Atlas Vector Search is not configured, the application can use local cosine-similarity matching instead.
+npm run build
 
-## Available Scripts
+Build production application
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Run the TypeScript type check |
-| `npm run build` | Create a production build |
-| `npm start` | Start the production server |
+npm run start
 
-## Security Notes
+Run production server
 
-- Keep `.env.local` private and never commit database passwords, JWT secrets, or staff invite codes.
-- Ownership challenge answers are stored as hashes rather than public item data.
-- Use HTTPS and configure production environment variables through your hosting provider.
+npm run lint
 
-## License
+Run ESLint
 
-No license has been specified yet. Add a `LICENSE` file before distributing this project as open source.
+npm run typecheck
+
+Run TypeScript type checking
+
+🔐 Security Highlights
+Password hashing with bcrypt
+JWT-based authentication
+Role-based permissions
+Protected staff operations
+Secure ownership verification
+Chain-of-custody tracking
+🌟 Future Enhancements
+QR-based item recovery
+Mobile application
+Email & SMS notifications
+Real-time chat support
+Advanced AI recommendations
+Multi-campus support
+🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+Fork → Create Branch → Commit → Push → Pull Request
+👨‍💻 Developed By
+
+Team Khojx
+
+Built to make campus lost-and-found management smarter, safer, and more transparent.
+
+📜 License
+
+This project is currently not licensed.
+
+Consider adding an MIT License before making the repository public.
+
+⭐ If you like Khojx, don't forget to star the repository!
