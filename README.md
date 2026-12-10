@@ -1,257 +1,398 @@
-Khojx - Smart Campus Lost & Found System
+# 🔍 Khojx – Smart Campus Lost & Found System
 
-Report it. Find it. Claim it with proof. Track every handover.
+> **Report it. Find it. Claim it with Proof. Track Every Handover.**
 
-Khojx is an AI-powered Lost & Found platform built for campuses and institutions. It helps students and staff report lost or found items, discover intelligent matches, verify ownership securely, and maintain a transparent chain of custody until the item is returned.
+Khojx is an AI-powered Smart Campus Lost & Found Management System designed to help students, faculty members, and campus administrators report lost and found items, discover potential matches, verify ownership securely, and track item handovers transparently.
 
-🚀 Live Demo
+Built with modern web technologies and AI-powered matching capabilities, Khojx makes campus lost-and-found management faster, smarter, safer, and more reliable.
 
-🔗 Website: https://khojx.onrender.com
+---
 
-🎯 Problem Statement
+## 🌐 Live Demo
 
-Traditional lost-and-found systems are often:
+**Website:** https://khojx.onrender.com
 
-Manual and inefficient
-Difficult to search
-Easy to misuse with false ownership claims
-Lacking proper item handover tracking
+---
 
-Khojx solves these problems using AI-driven matching, secure claim verification, and custody tracking.
+## 📌 Table of Contents
 
-✨ Key Features
-📌 Lost & Found Reporting
-Create Lost Item reports
-Create Found Item reports
-Upload item photos
-Categorize items automatically
-🤖 AI-Powered Matching
-Semantic text similarity matching
-Image-based item matching
-Intelligent category prediction
-Automated match suggestions
-🔒 Secure Ownership Verification
-Private challenge questions
-Ownership proof workflow
-Staff review process
-Fraud-resistant claim verification
-📋 Claim Management
-Submit ownership claims
-Review pending requests
-Approve or reject claims
-Track claim status
-🔄 Chain of Custody Tracking
-Record handovers
-Track item movement history
-Maintain accountability
-Generate custody timelines
-🔔 Smart Notifications
-Match alerts
-Claim updates
-Verification requests
-Handover notifications
-👨‍💼 Administrative Dashboard
-User management
-Item moderation
-Claim oversight
-Platform analytics
-🛠 Tech Stack
-Frontend
-Next.js 15
-React 19
-TypeScript
-Tailwind CSS
-Framer Motion
-Backend
-Next.js API Routes
-Node.js
-MongoDB Atlas
-Mongoose
-Artificial Intelligence
-Transformers.js
-CLIP Embeddings
-Sentence Transformers
-Semantic Similarity Matching
-Security & Authentication
-JWT Authentication
-bcrypt Password Hashing
-Protected Routes
-Role-Based Access Control
-Image Processing
-Sharp
-🏗 Project Architecture
-Users
-   │
-   ▼
-Next.js Frontend
-   │
-   ▼
-API Routes
-   │
-   ├── Authentication
-   ├── Item Management
-   ├── Claims
-   ├── AI Matching
-   ├── Notifications
-   └── Analytics
-   │
-   ▼
-MongoDB Atlas
-   │
-   ▼
-Machine Learning Layer
-📂 Project Structure
-src
-├── app
-│   ├── admin
-│   ├── dashboard
-│   ├── items
-│   ├── login
-│   ├── register
-│   └── api
-│       ├── auth
-│       ├── items
-│       ├── claims
-│       ├── matches
-│       ├── notifications
-│       ├── ml
-│       └── admin
+- About Khojx
+- Problem Statement
+- Key Features
+- How It Works
+- Technology Stack
+- System Architecture
+- Project Structure
+- Installation & Setup
+- Environment Variables
+- Running the Application
+- Security Features
+- Future Enhancements
+- Contributing
+- License
+- Development Team
+
+---
+
+## 🎯 Problem Statement
+
+Traditional lost-and-found systems in educational institutions often rely on manual reporting and inefficient communication.
+
+Common challenges include:
+
+- Difficulty finding lost belongings.
+- No centralized reporting platform.
+- Inefficient manual item searching.
+- Fake ownership claims and fraudulent recovery attempts.
+- Lack of transparent item handover records.
+- Delayed communication between students and administrators.
+
+### 💡 Our Solution
+
+Khojx provides a centralized digital platform that combines AI-powered item matching, secure ownership verification, claim management, and transparent custody tracking.
+
+---
+
+## ✨ Key Features
+
+### 📌 1. Lost & Found Reporting
+- Report lost belongings.
+- Report discovered items.
+- Upload item photographs.
+- Add descriptions, categories, locations, and dates.
+- Organize reports in a centralized database.
+
+### 🤖 2. AI-Powered Smart Matching
+- Semantic text similarity matching.
+- Image-based item similarity detection.
+- Intelligent category prediction.
+- Automated potential match suggestions.
+- Improved item discovery through AI.
+
+### 🔐 3. Secure Ownership Verification
+- Private ownership challenge questions.
+- Ownership proof submission.
+- Secure claim verification workflow.
+- Staff-assisted verification.
+- Reduced risk of fraudulent claims.
+
+### 📋 4. Claim Management
+- Submit item ownership claims.
+- View pending claim requests.
+- Approve or reject claims.
+- Track claim progress.
+- Maintain claim history.
+
+### 🔄 5. Chain of Custody Tracking
+- Record item handovers.
+- Track item movement history.
+- Maintain handover accountability.
+- Generate transparent custody timelines.
+
+### 🔔 6. Smart Notifications
+- Potential match alerts.
+- Claim status updates.
+- Ownership verification requests.
+- Handover notifications.
+
+### 👨‍💼 7. Administrative Dashboard
+- Manage registered users.
+- Moderate lost and found reports.
+- Review ownership claims.
+- Monitor item recovery activities.
+- Access platform analytics.
+
+---
+
+## 🧠 How Khojx Works
+
+| Step | Process | Description |
+|---|---|---|
+| 01 | Report | User submits a lost or found item report. |
+| 02 | AI Analysis | AI analyzes descriptions, categories, and images. |
+| 03 | Smart Matching | System identifies potential matching reports. |
+| 04 | Claim Submission | User submits an ownership claim. |
+| 05 | Verification | Staff reviews ownership evidence. |
+| 06 | Secure Handover | Item is returned and custody is recorded. |
+
+---
+
+## 🛠 Technology Stack
+
+### Frontend
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+
+### Backend
+- Next.js API Routes
+- Node.js
+- MongoDB Atlas
+- Mongoose
+
+### Artificial Intelligence
+- Transformers.js
+- CLIP Embeddings
+- Sentence Transformers
+- Semantic Similarity Matching
+
+### Authentication & Security
+- JSON Web Tokens (JWT)
+- bcrypt Password Hashing
+- Protected Routes
+- Role-Based Access Control (RBAC)
+
+### Image Processing
+- Sharp
+
+---
+
+## 🏗 System Architecture
+
+```text
+                 USERS
+                   |
+                   ▼
+            NEXT.JS FRONTEND
+                   |
+                   ▼
+               API ROUTES
+                   |
+       ┌───────────┼───────────┐
+       |           |           |
+       ▼           ▼           ▼
+ Authentication  Items       Claims
+       |           |           |
+       └───────────┼───────────┘
+                   |
+       ┌───────────┼───────────┐
+       |           |           |
+       ▼           ▼           ▼
+   AI Matching Notifications Analytics
+       |           |           |
+       └───────────┼───────────┘
+                   |
+                   ▼
+              MONGODB ATLAS
+                   |
+                   ▼
+             MACHINE LEARNING
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+khojx/
 │
-├── components
-│   ├── admin
-│   ├── chat
-│   ├── items
-│   ├── layout
-│   └── ui
+├── src/
+│   ├── app/
+│   │   ├── admin/
+│   │   ├── dashboard/
+│   │   ├── items/
+│   │   ├── login/
+│   │   ├── register/
+│   │   └── api/
+│   │       ├── auth/
+│   │       ├── items/
+│   │       ├── claims/
+│   │       ├── matches/
+│   │       ├── notifications/
+│   │       ├── ml/
+│   │       └── admin/
+│   │
+│   ├── components/
+│   │   ├── admin/
+│   │   ├── chat/
+│   │   ├── items/
+│   │   ├── layout/
+│   │   └── ui/
+│   │
+│   ├── lib/
+│   │   ├── ml/
+│   │   ├── auth/
+│   │   ├── db/
+│   │   └── utils/
+│   │
+│   └── models/
+│       ├── User
+│       ├── Item
+│       ├── Claim
+│       ├── CustodyEvent
+│       └── Notification
 │
-├── lib
-│   ├── ml
-│   ├── auth
-│   ├── db
-│   └── utils
-│
-└── models
-    ├── User
-    ├── Item
-    ├── Claim
-    ├── CustodyEvent
-    └── Notification
-🧠 How Khojx Works
-Step 1: Report
+├── public/
+├── .env.local
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-Users create a Lost or Found report with details and photos.
+---
 
-Step 2: AI Analysis
+## ⚙️ Installation & Setup
 
-The platform analyzes:
+### Prerequisites
 
-Item description
-Item category
-Image features
-Similar existing reports
-Step 3: Match Discovery
+Make sure you have installed:
 
-Potential matches are automatically suggested.
+- Node.js (18.18 or later, compatible with your dependencies)
+- npm
+- MongoDB Atlas Account
+- Git
 
-Step 4: Ownership Verification
+### 1. Clone the Repository
 
-Claimants answer ownership verification questions.
-
-Step 5: Claim Review
-
-Staff reviews evidence and approves valid claims.
-
-Step 6: Secure Handover
-
-A custody record is created when the item is returned.
-
-⚙️ Installation
-Clone Repository
+```bash
 git clone https://github.com/your-username/khojx.git
+```
+
+### 2. Navigate to Project Directory
+
+```bash
 cd khojx
-Install Dependencies
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
-Configure Environment Variables
+```
 
-Create:
+### 4. Configure Environment Variables
 
-.env.local
+Create a `.env.local` file in the root directory.
 
-Add:
-
+```env
 MONGODB_URI=your_mongodb_connection_string
- 
-JWT_SECRET=your_super_secret_key
- 
+
+JWT_SECRET=your_secure_jwt_secret
+
 NEXT_PUBLIC_APP_URL=http://localhost:3000
- 
-STAFF_INVITE_CODE=your_staff_access_code
- 
+
+STAFF_INVITE_CODE=your_staff_invite_code
+
 GROQ_API_KEY=your_groq_api_key
-▶️ Run Locally
+```
 
-Development Server:
+**Important:** Never commit your `.env.local` file or expose secret API keys publicly.
 
+### 5. Start Development Server
+
+```bash
 npm run dev
+```
 
-Production Build:
+Open your browser and visit:
 
-npm run build
-npm start
-
-Open:
-
+```text
 http://localhost:3000
-📊 Available Scripts
-npm run dev
+```
 
-Start development server
+---
 
+## 🚀 Production Build
+
+Build the application:
+
+```bash
 npm run build
+```
 
-Build production application
+Start production server:
 
-npm run start
+```bash
+npm start
+```
 
-Run production server
+---
 
-npm run lint
+## 📜 Available Scripts
 
-Run ESLint
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript checks |
 
-npm run typecheck
+---
 
-Run TypeScript type checking
+## 🔒 Security Features
 
-🔐 Security Highlights
-Password hashing with bcrypt
-JWT-based authentication
-Role-based permissions
-Protected staff operations
-Secure ownership verification
-Chain-of-custody tracking
-🌟 Future Enhancements
-QR-based item recovery
-Mobile application
-Email & SMS notifications
-Real-time chat support
-Advanced AI recommendations
-Multi-campus support
-🤝 Contributing
+Khojx focuses on secure item recovery and responsible data management.
 
-Contributions, suggestions, and improvements are welcome.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Role-based access control.
+- Protected administrative operations.
+- Secure ownership verification.
+- Controlled claim approval workflow.
+- Item handover history and accountability.
+- Environment-based secret management.
 
-Fork → Create Branch → Commit → Push → Pull Request
-👨‍💻 Developed By
+---
 
-Team Khojx
+## 🔮 Future Enhancements
 
-Built to make campus lost-and-found management smarter, safer, and more transparent.
+The following features are planned for future development:
 
-📜 License
+- 📱 Dedicated Android and iOS applications.
+- 📷 QR-based item recovery.
+- 📧 Email and SMS notifications.
+- 💬 Real-time communication between users and staff.
+- 🧠 Advanced AI recommendation engine.
+- 🏫 Multi-campus and multi-institution support.
+- 📊 Advanced recovery analytics.
+- 🌍 Support for multiple languages.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome!
+
+To contribute:
+
+1. Fork this repository.
+2. Create a new branch.
+3. Make your changes.
+4. Commit your changes.
+5. Push to your branch.
+6. Submit a Pull Request.
+
+```bash
+git checkout -b feature/your-feature
+git add .
+git commit -m "Add: your feature"
+git push origin feature/your-feature
+```
+
+---
+
+## 📄 License
 
 This project is currently not licensed.
 
-Consider adding an MIT License before making the repository public.
+A suitable open-source license, such as the MIT License, can be added before public distribution.
 
-⭐ If you like Khojx, don't forget to star the repository!
+---
+
+## 👨‍💻 Development Team
+
+**Team Khojx**
+
+Building smarter campus experiences through technology and innovation.
+
+---
+
+## ⭐ Support the Project
+
+If you find Khojx useful or interesting, consider giving this repository a ⭐ Star on GitHub.
+
+**Khojx – Making Lost Things Found Again.**
+
